@@ -1,0 +1,41 @@
+# rental_ps/.htaccess
+# URL PENDEK: http://localhost/rental_ps/dashboard
+# Pastikan AllowOverride All aktif di httpd.conf XAMPP
+
+Options -Indexes
+Options +FollowSymLinks
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /rental_ps/
+
+    # Lindungi folder sensitif dari akses langsung
+    RewriteRule ^app/      - [F,L]
+    RewriteRule ^config/   - [F,L]
+    RewriteRule ^database/ - [F,L]
+
+    # Biarkan akses ke file statis di public/
+    RewriteRule ^public/css/     - [L]
+    RewriteRule ^public/js/      - [L]
+    RewriteRule ^public/img/     - [L]
+    RewriteRule ^public/uploads/ - [L]
+
+    # Biarkan setup.php diakses langsung
+    RewriteRule ^public/setup\.php$ - [L]
+
+    # Arahkan semua request ke index.php (root) kecuali file/folder yang benar-benar ada
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Proteksi file sensitif
+<FilesMatch "\.(sql|log|env|ini)$">
+    Order deny,allow
+    Deny from all
+</FilesMatch>
+
+<Files ".htaccess">
+    Order allow,deny
+    Deny from all
+</Files>
